@@ -27,7 +27,7 @@ I endeavored to use modern language standards, encapsulate smaller reusable clas
 
 ### Why Visual Studio 2019 only?
 
-Visual Studio **2019** is **required** for this project, which is replete with modern C/C++ syntax.  Unfortunately though, it means that this project will not build on older VS versions, which only support much older C++ standards.
+Visual Studio **2019** is **required** by HelloVulkanSDL, which is replete with modern C/C++ syntax.  Unfortunately though, it means that this project will not build on older VS versions, which only support much older C++ standards.
 
 One example is our use of "designated initializers" to pare-down code appearing for Vulkan setup, which requires pre-initialized data structures practically everywhere.\
 Also, standardizing on Clang/LLVM allows us to truly share code cross-platform &ndash; including Linux, Mac/iOS, and Android &ndash; without myriad sloppy platform-specific `#ifdef`s.
