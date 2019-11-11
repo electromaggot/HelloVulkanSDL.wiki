@@ -36,9 +36,10 @@ I applaud Microsoft for modernizing their C/C++ support and incorporating the Cl
 
 ### Use of Variable-length Arrays (VLAs)
 
-Per "less code == better," I use VLAs.  Some devs find this controversial, because those arrays are runtime `alloca`ted on the stack, which could potentially maybe overflow.  C generally supported them (GCC, C99) but C++ has persistently resisted, like a steel boot to prevent foot-shooting... and that's understandable.  This project isn't really meant for noobies though.  If you're one, please avoid VLAs yourself.
+Per "less code == better," I use VLAs.  Some devs find this controversial, because those arrays are runtime `alloca`ted on the stack, which could potentially maybe overflow.  C generally supported them (GCC, C99) but C++ has persistently resisted, like a steel boot to prevent foot-shooting... and that's understandable.  This project isn't really meant for complete noobs though.  If that's you, please avoid VLAs yourself.\
+I delve further into VLAs and their location in this project in a [separate wiki page on VLAs](https://github.com/electromaggot/HelloVulkanSDL/wiki/VLA-Considerations).
 
-Clang [supports VLAs for compatibility](https://clang.llvm.org/compatibility.html#cxx), so I accept them.  Their stack allocations are fast & cheap.  I can avoid the overhead of `std::vector`, its mutability unnecessary, and the extra source code it adds.  VLAs streamline a pattern you continually see in Vulkan, namely:
+Clang [supports VLAs for compatibility](https://clang.llvm.org/compatibility.html#cxx), so I accept them.  Their stack allocations are fast & cheap.  I can avoid the overhead of `std::vector` (its mutability unnecessary) and the extra source code it requires.  VLAs streamline a pattern you continually see in Vulkan, namely:
 ```
 uint32_t numResources = 0;
 vkEnumerateResource(&numResources, nullptr);
