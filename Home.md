@@ -29,11 +29,24 @@ I endeavored to use modern language standards, encapsulate smaller reusable clas
 
 Visual Studio **2019** is **required** by HelloVulkanSDL, which is replete with modern C/C++ syntax.  Unfortunately though, it means that this project will not build on older VS versions, which only support much older C++ standards.
 
-One example is our use of "designated initializers" to pare-down code appearing for Vulkan setup, which requires pre-initialized data structures practically everywhere.\
+One example is our use of "designated initializers" to pare-down code appearing for Vulkan setup, which requires pre-initialized data structures practically everywhere.  Another example appears in the next section.\
 Also, standardizing on Clang/LLVM allows us to truly share code cross-platform &ndash; including Linux, Mac/iOS, and Android &ndash; without myriad sloppy platform-specific `#ifdef`s.
 
 I applaud Microsoft for modernizing their C/C++ support and incorporating the Clang compiler!
 
+### Use of Variable-length Arrays (VLAs)
 
+Per "less code == better," I use VLAs.  Some devs find this controversial, because those arrays are runtime alloca()ted on the stack, which could potentially overflow.  C generally supported them (GCC, C99) but C++ has persistently resisted, like a steel boot to prevent foot-shooting... and that's understandable.  This project isn't really meant for noobies though.  If you're one, please avoid VLAs yourself.
+
+Clang [supports VLAs for compatibility](https://clang.llvm.org/compatibility.html#cxx), so I accept them.  Their stack allocations are fast & cheap.  I can avoid the overhead of `std::vector`, its mutability unnecessary, and the extra source code it adds.  VLAs streamline a pattern you continually see in Vulkan, namely:
+```
+uint32_t numResources = 0;
+vkEnumerateResource(&numResources, nullptr);
+VkResource resources[numResources];    // <-- this is a variable-length array declaration
+vkEnumerateResource(&numResources, resources);
+```
+When I have done this, I carefully considered the size of the `Vk` data structures received from Vulkan, and I'm confident that that risk to the stack is low.  Under no circumstances should a large dataset (like graphics data) foreseeably be received when requesting Vulkan to populate data structures in this way.
+
+<br/>
 ***
 _This page is still a "work in progress," so more is probably to come._
