@@ -36,7 +36,7 @@ I applaud Microsoft for modernizing their C/C++ support and incorporating the Cl
 
 ### Use of Variable-length Arrays (VLAs)
 
-Per "less code == better," I use VLAs.  Some devs find this controversial, because those arrays are runtime alloca()ted on the stack, which could potentially overflow.  C generally supported them (GCC, C99) but C++ has persistently resisted, like a steel boot to prevent foot-shooting... and that's understandable.  This project isn't really meant for noobies though.  If you're one, please avoid VLAs yourself.
+Per "less code == better," I use VLAs.  Some devs find this controversial, because those arrays are runtime `alloca`ted on the stack, which could potentially maybe overflow.  C generally supported them (GCC, C99) but C++ has persistently resisted, like a steel boot to prevent foot-shooting... and that's understandable.  This project isn't really meant for noobies though.  If you're one, please avoid VLAs yourself.
 
 Clang [supports VLAs for compatibility](https://clang.llvm.org/compatibility.html#cxx), so I accept them.  Their stack allocations are fast & cheap.  I can avoid the overhead of `std::vector`, its mutability unnecessary, and the extra source code it adds.  VLAs streamline a pattern you continually see in Vulkan, namely:
 ```
@@ -46,7 +46,7 @@ VkResource resources[numResources];    // <-- this is a variable-length array de
 vkEnumerateResource(&numResources, resources);
 ```
 When I have done this, I carefully considered the size of the `Vk` data structures received from Vulkan, and I'm confident that that risk to the stack is low.  Under no circumstances should a large dataset (like graphics data) foreseeably be received when requesting Vulkan to populate data structures in this way.
+<br/><br/>
 
-<br/>
-***
+---
 _This page is still a "work in progress," so more is probably to come._
