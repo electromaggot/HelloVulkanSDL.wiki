@@ -1,10 +1,11 @@
 ## Variable-length Array use in this project
 
-Personally, I do not believe the VLA to be the _evil_ that some more-pedantic developers do.  Simple, stack-based, "size-determined-at-runtime" storage has its legitimate place as a developer tool.  I do understand, however, why academics don't want it available.  Students may lack grasp of its underpinnings, rely too readily on or abuse it, then indefinitely write time-bomb code.
+Personally, I do not believe the VLA (or `alloca`) to be the _evil_ that some "by the book" developers do.  Simple, stack-based, "size-determined-at-runtime" storage has its legitimate place as a developer tool.  I do understand, however, why academics don't want it available.  Students may lack grasp of its underpinnings, rely too readily on or abuse it, then indefinitely write time-bomb code.
 
 Here in this project, VLA use is deliberate, in localized instances &mdash; small functions where they free as soon as those functions return &mdash; never for long-term or in iterative cases where their allocations could accumulate or "stack up."  &#x1F913;
 
-If VLAs bother you, you can change them in your project.  To assist, I set `-Werror=vla` as a Clang - Custom Compiler Flag and `Continue building after errors` to list them for you here:
+If VLAs bother you, you can change them in your fork of this project.  Replace with the "somewhat more standard, or deliberate"<br/>`alloca` or of course with `std::vector`, although it's heavier (there's no direct `std::` equivalent for lightweight runtime-sized arrays).<br/>
+To assist, I set `-Werror=vla` as a Clang - Custom Compiler Flag and `Continue building after errors` to list them for you here:
 ```
 Vulkan/Assist/ValidationLayers.cpp
 	ValidationLayers::getVulkanInstanceLayers()
