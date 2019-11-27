@@ -56,7 +56,8 @@ Foremost, I don't care what anyone does with this code, or even that my name sta
 If per your "jursidiction" or "legal department" that's an issue, I'm sorry.  Either: 1) don't use this code; or 2) feel free to globally delete my name (heck, even replace with yours) and claim this code as your own, or let that be assumed.  Again, I just don't care; this code isn't that important.  I'm averse to risk-paranoia and pedantic arguments ([like this](https://github.com/docopt/docopt.rs/issues/1), respect to Andrew Gallant for his candor & patience).
 
 Finally, while I appreciate the Unlicense, I do find its following verbiage a bit melodramatic:
-	"...and to the detriment of our heirs and successors."
+> 	...and to the detriment of our heirs and successors.
+
 Any "heirs and successors" will be just fine, and in the spirit of sharing, may in fact benefit from a less antagonistic, but more open, "considerate of others" world.
 <br/><br/>
 
